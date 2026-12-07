@@ -1,6 +1,5 @@
-// --- app/page.js ---
-import KatalogMenuClient from "./components/KatalogMenuClient";
+import InventarisClient from "./components/InventarisClient";
 
 export default function HomePage() {
-  return <KatalogMenuClient />;
+  return <InventarisClient />;
 }

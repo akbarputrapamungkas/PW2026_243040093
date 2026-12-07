@@ -1,48 +1,62 @@
-// --- app/layout.js ---
 import Link from "next/link";
 import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata = {
-  title: "KopiKampus, Modul 4 Praktikum Web",
-  description: "Data Fetching & Route Handlers API di Next.js 16",
+  title: "AsetKu — Sistem Inventaris Barang & Pengadaan Organisasi",
+  description:
+    "Aplikasi Next.js 16 manajemen inventaris aset organisasi dengan Route Handlers CRUD & Server Component API Publik",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="id">
-      <body className="bg-[#FAF8F5] text-stone-900 min-h-screen">
-        <nav className="border-b border-stone-200 bg-white">
-          <div
-            className="mx-auto flex max-w-5xl items-center justify
-between px-6 py-3.5"
-          >
-            <span className="font-bold text-stone-900">KopiKampus</span>
-            <div
-              className="flex gap-6 text-sm font-semibold text
-stone-700"
-            >
-              <Link href="/" className="hover:text-stone-950">
-                Katalog Menu
+      <body className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+          <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-3.5">
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white shadow-xs">
+                AK
+              </span>
+              <div>
+                <span className="block text-sm font-bold tracking-tight text-slate-900">
+                  AsetKu
+                </span>
+                <span className="block text-[11px] text-slate-500">
+                  Inventaris & Pengadaan Organisasi
+                </span>
+              </div>
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-5 text-sm font-semibold text-slate-700">
+              <Link href="/" className="transition hover:text-indigo-600">
+                Inventaris Barang
               </Link>
               <Link
-                href="/inspirasi"
-                className="hover:text
-stone-950"
+                href="/katalog-pengadaan"
+                className="transition hover:text-indigo-600"
               >
-                Inspirasi Resep (API Publik)
+                Katalog Pengadaan (API Publik)
               </Link>
               <Link
-                href="/api/menu"
+                href="/api/inventaris"
                 target="_blank"
-                className="hover:text-stone-950"
+                className="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200"
               >
                 JSON API
               </Link>
             </div>
-          </div>
-        </nav>
-        <main className="mx-auto max-w-5xl px-6 py-7">{children}</main>
+          </nav>
+        </header>
+
+        <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8">
+          {children}
+        </main>
+
+        <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+          Modul 4 Praktikum Pemrograman Web • Next.js 16 Route Handlers & Server
+          Components
+        </footer>
       </body>
     </html>
   );

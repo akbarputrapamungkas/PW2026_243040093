@@ -1,0 +1,198 @@
+{
+  "info": {
+    "name": "AsetKu - Inventaris Organisasi (Next.js 16 API)",
+    "_postman_id": "a4f8b921-4e7d-4e92-b012-9a1c3f4d8e01",
+    "description": "Koleksi pengujian seluruh endpoint CRUD Route Handlers /api/inventaris dan /api/inventaris/[id] termasuk skenario 200 OK, 201 Created, 400 Bad Request, dan 404 Not Found.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET Semua Inventaris (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventaris",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "inventaris"]
+        }
+      }
+    },
+    {
+      "name": "2. GET Search & Filter Inventaris (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventaris?cari=Proyektor&kondisi=Baik",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "inventaris"],
+          "query": [
+            { "key": "cari", "value": "Proyektor" },
+            { "key": "kondisi", "value": "Baik" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. GET Detail Barang by ID (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventaris/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "inventaris", "1"]
+        }
+      }
+    },
+    {
+      "name": "4. GET Detail Barang ID Tidak Ada (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventaris/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "inventaris", "999"]
+        }
+      }
+    },
+    {
+      "name": "5. POST Tambah Barang Valid (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kodeBarang\": \"AST-007\",\n  \"nama\": \"Printer Epson EcoTank L3210\",\n  \"kategori\": \"Elektronik\",\n  \"lokasi\": \"Ruang Administrasi\",\n  \"stok\": 2,\n  \"kondisi\": \"Baik\",\n  \"penanggungJawab\": \"Sekretaris Umum\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/inventaris",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "inventaris"]
+        }
+      }
+    },
+    {
+      "name": "6. POST Input Tidak Valid - Stok Negatif (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"\",\n  \"kategori\": \"Elektronik\",\n  \"lokasi\": \"Gudang\",\n  \"stok\": -3\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/inventaris",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "inventaris"]
+        }
+      }
+    },
+    {
+      "name": "7. PATCH Update Stok & Kondisi (200 OK)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"stok\": 5,\n  \"kondisi\": \"Perlu Perbaikan\",\n  \"lokasi\": \"Ruang Servis IT\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/inventaris/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "inventaris", "1"]
+        }
+      }
+    },
+    {
+      "name": "8. PATCH Validasi Kondisi Tidak Valid (400 Bad Request)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kondisi\": \"Hilang\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/inventaris/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "inventaris", "1"]
+        }
+      }
+    },
+    {
+      "name": "9. PATCH ID Tidak Ditemukan (404 Not Found)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"stok\": 10\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/inventaris/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "inventaris", "999"]
+        }
+      }
+    },
+    {
+      "name": "10. DELETE Hapus Barang ID 7 (200 OK)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventaris/7",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "inventaris", "7"]
+        }
+      }
+    },
+    {
+      "name": "11. DELETE ID Tidak Ditemukan (404 Not Found)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventaris/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "inventaris", "999"]
+        }
+      }
+    }
+  ]
+}
